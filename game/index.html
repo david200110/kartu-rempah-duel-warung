@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartu Rempah: Duel Warung — Spice Card Duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">🌶</span>
+      <div>
+        <h1>Kartu Rempah</h1>
+        <p>Duel Warung · Spice Card Duel</p>
+      </div>
+    </div>
+    <div id="match-score" aria-label="Match score">
+      <div class="score-side you">
+        <span class="score-name">YOU</span>
+        <span class="score-stars" id="stars-you">☆☆</span>
+        <span class="score-total" id="total-you">0 pts</span>
+      </div>
+      <div class="score-mid" id="round-label">ROUND 1 / 3</div>
+      <div class="score-side foe">
+        <span class="score-name">BU WARUNG (AI)</span>
+        <span class="score-stars" id="stars-foe">☆☆</span>
+        <span class="score-total" id="total-foe">0 pts</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-sound" class="icon-btn" title="Sound on/off (M)">♪</button>
+      <button id="btn-pause" class="icon-btn" title="Pause (Esc)">❚❚</button>
+    </div>
+  </header>
+
+  <main id="table">
+    <section id="foe-zone">
+      <div class="zone-label"><span class="avatar foe-avatar">👵</span> Bu Warung's hand — read her cards, counter her combo</div>
+      <div id="foe-hand" class="hand foe-hand"></div>
+    </section>
+
+    <section id="center-zone">
+      <div id="order-card">
+        <div class="order-kicker">TODAY'S ORDER · PESANAN</div>
+        <div id="order-name">Pedas Hangat</div>
+        <div id="order-wants"></div>
+        <div id="order-note"></div>
+      </div>
+      <div id="plates">
+        <div class="plate-wrap">
+          <div class="plate-label foe-label">Her dish</div>
+          <div id="plate-foe" class="plate"></div>
+          <div id="dish-score-foe" class="dish-score"></div>
+        </div>
+        <div id="versus">VS</div>
+        <div class="plate-wrap">
+          <div class="plate-label you-label">Your dish</div>
+          <div id="plate-you" class="plate"></div>
+          <div id="dish-score-you" class="dish-score"></div>
+        </div>
+      </div>
+      <div id="banner" class="hidden"></div>
+    </section>
+
+    <section id="you-zone">
+      <div id="preview-bar">
+        <div id="preview-text">Pick <b>3 cards</b> for your dish — click cards or press <b>1–5</b>.</div>
+        <button id="btn-serve" disabled>SERVE · SAJIKAN ▸</button>
+      </div>
+      <div id="your-hand" class="hand your-hand"></div>
+      <div class="zone-label you-zone-label"><span class="avatar you-avatar">🧑‍🍳</span> Your hand — keys 1–5 pick, Enter serves, Esc pauses</div>
+    </section>
+  </main>
+
+  <div id="overlay" class="hidden">
+    <div id="overlay-card"></div>
+  </div>
+  <div id="toast" class="hidden"></div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
